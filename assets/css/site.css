@@ -501,7 +501,7 @@ section.paper,
 }
 @media (min-width: 960px) {
   .agency__grid {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.7fr 1fr;
     align-items: end;
   }
 }
@@ -1255,6 +1255,7 @@ section.paper,
   margin-bottom: 12px;
 }
 .chips--paper {
+  justify-content: flex-start;
   flex-wrap: wrap;
   overflow: visible;
   margin: 0;
