@@ -1,0 +1,238 @@
+/* Timeless Luxury Agency — shared foundations (public site + admin).
+   Self-hosted variable fonts, design tokens, reset. */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/assets/fonts/bodoni-moda.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/assets/fonts/bodoni-moda-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("/assets/fonts/jost.woff2") format("woff2");
+}
+
+:root {
+  /* Ink (warm blacks) */
+  --ink: #0b0a09;
+  --ink-2: #12100e;
+  --ink-3: #1a1714;
+  --ink-4: #26221d;
+  /* Paper (ivory) */
+  --paper: #efe9de;
+  --paper-2: #e5ddcf;
+  --paper-ink: #1b1815;
+  --paper-muted: #6b6257;
+  /* Text on ink */
+  --text: #ece6da;
+  --text-2: #b4ab9c;
+  --text-3: #7d756a;
+  /* Metal (champagne brass) */
+  --metal: #c8a96b;
+  --metal-hi: #ecd9ae;
+  --metal-lo: #8d7240;
+  --hair: rgba(200, 169, 107, 0.22);
+  --hair-soft: rgba(236, 230, 218, 0.1);
+  --hair-paper: rgba(27, 24, 21, 0.16);
+  --danger: #d98773;
+
+  --serif: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --sans: "Jost", "Avenir Next", "Futura", "Helvetica Neue", Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1320px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 350;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--metal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--metal-hi);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Small caps label used everywhere as the "voice" of the maison */
+.label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--metal);
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 1px solid var(--metal);
+  border-radius: 0;
+  background: transparent;
+  color: var(--metal-hi);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden;
+  transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--metal-lo), var(--metal) 35%, var(--metal-hi) 55%, var(--metal) 80%);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease);
+}
+.btn > * {
+  position: relative;
+}
+.btn .btn__arrow {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: width 0.5s var(--ease);
+}
+.btn .btn__arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  .btn:hover {
+    color: var(--ink);
+  }
+  .btn:hover::before {
+    transform: none;
+  }
+  .btn:hover .btn__arrow {
+    width: 32px;
+  }
+}
+.btn:active {
+  color: var(--ink);
+}
+.btn:active::before {
+  transform: none;
+}
+.btn--solid {
+  color: var(--ink);
+  background: linear-gradient(100deg, var(--metal-lo), var(--metal) 35%, var(--metal-hi) 55%, var(--metal) 80%);
+  background-size: 180% 100%;
+  background-position: 0 0;
+  transition: background-position 0.8s var(--ease), opacity 0.3s;
+}
+.btn--solid::before {
+  display: none;
+}
+@media (hover: hover) {
+  .btn--solid:hover {
+    background-position: 100% 0;
+  }
+}
+.btn--onpaper {
+  border-color: var(--paper-ink);
+  color: var(--paper-ink);
+}
+.btn--onpaper::before {
+  background: var(--paper-ink);
+}
+@media (hover: hover) {
+  .btn--onpaper:hover {
+    color: var(--paper);
+  }
+}
+.btn--onpaper:active {
+  color: var(--paper);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
