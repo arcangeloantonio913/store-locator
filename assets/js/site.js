@@ -4,14 +4,13 @@
 (function () {
   "use strict";
 
-  /* Agency contact details. Leave a field empty to keep it off the page.
-     TODO(to confirm with the client): none of these has been confirmed yet. */
+  /* Agency contact details (given by Antonio on 1-dic-2026). Leave a field empty to keep it off the page. */
   var CONTACT = {
-    email: "",
-    phone: "",
+    email: "arcangelo.aelle@gmail.com",
+    phone: "+39 393 330 6909",
     whatsapp: "", // international format, digits only (e.g. 39333...)
-    address: "",
-    vat: "",
+    address: "Via Giuseppe Pollaci 27, 90135 Palermo",
+    vat: "03249130828",
   };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
