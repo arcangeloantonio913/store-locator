@@ -8,7 +8,7 @@
   var CONTACT = {
     email: "arcangelo.aelle@gmail.com",
     phone: "+39 393 330 6909",
-    whatsapp: "", // international format, digits only (e.g. 39333...)
+    whatsapp: "393933306909", // international format, digits only — reseller requests go here first
     address: "Via Giuseppe Pollaci 27, 90135 Palermo",
     vat: "03249130828",
   };
@@ -709,12 +709,13 @@
       f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : "",
     ].filter(Boolean).join("\n");
     var subject = "Richiesta rivenditore — " + f.elements.store.value.trim() + ", " + f.elements.city.value.trim();
-    if (CONTACT.email) {
-      window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines);
-      $("#formNote").textContent = "Abbiamo preparato l’email nel tuo programma di posta: controlla e invia.";
-    } else if (CONTACT.whatsapp) {
+    // WhatsApp first (agency choice, 1-dic-2026); email only as a fallback.
+    if (CONTACT.whatsapp) {
       window.open("https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(subject + "\n\n" + lines), "_blank", "noopener");
       $("#formNote").textContent = "Abbiamo preparato il messaggio su WhatsApp: controlla e invia.";
+    } else if (CONTACT.email) {
+      window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines);
+      $("#formNote").textContent = "Abbiamo preparato l’email nel tuo programma di posta: controlla e invia.";
     }
   });
 
